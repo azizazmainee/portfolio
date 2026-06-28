@@ -1,0 +1,314 @@
+.reveal{
+
+    opacity:0;
+
+    transform:
+    translateY(80px);
+
+    transition:
+
+    opacity .9s ease,
+    transform .9s cubic-bezier(.22,.61,.36,1);
+
+    will-change:
+    opacity,
+    transform;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+
+}
+
+.reveal-left{
+
+    opacity:0;
+
+    transform:
+    translateX(-100px);
+
+    transition:
+
+    opacity .9s ease,
+    transform .9s ease;
+
+}
+
+.reveal-left.active{
+
+    opacity:1;
+
+    transform:
+    translateX(0);
+
+}
+
+.reveal-right{
+
+    opacity:0;
+
+    transform:
+    translateX(100px);
+
+    transition:
+
+    opacity .9s ease,
+    transform .9s ease;
+
+}
+
+.reveal-right.active{
+
+    opacity:1;
+
+    transform:
+    translateX(0);
+
+}
+
+.reveal-scale{
+
+    opacity:0;
+
+    transform:
+
+    scale(.85);
+
+    transition:
+
+    opacity .9s ease,
+    transform .9s ease;
+
+}
+
+.reveal-scale.active{
+
+    opacity:1;
+
+    transform:
+
+    scale(1);
+
+}
+
+.stagger>*{
+
+    opacity:0;
+
+    transform:
+
+    translateY(50px);
+
+}
+
+.stagger.active>*{
+
+    animation:
+
+    staggerFade .7s forwards;
+
+}
+
+.stagger.active>*:nth-child(1){
+
+    animation-delay:.05s;
+
+}
+
+.stagger.active>*:nth-child(2){
+
+    animation-delay:.15s;
+
+}
+
+.stagger.active>*:nth-child(3){
+
+    animation-delay:.25s;
+
+}
+
+.stagger.active>*:nth-child(4){
+
+    animation-delay:.35s;
+
+}
+
+.stagger.active>*:nth-child(5){
+
+    animation-delay:.45s;
+
+}
+
+.stagger.active>*:nth-child(6){
+
+    animation-delay:.55s;
+
+}
+
+.float{
+
+    animation:
+
+    floating 6s ease-in-out infinite;
+
+}
+
+.float-slow{
+
+    animation:
+
+    floating 10s ease-in-out infinite;
+
+}
+
+.float-fast{
+
+    animation:
+
+    floating 3.5s ease-in-out infinite;
+
+}
+
+.glow{
+
+    animation:
+
+    glowPulse 3s ease-in-out infinite;
+
+}
+
+.text-glow{
+
+    text-shadow:
+
+    0 0 10px rgba(110,168,255,.5),
+    0 0 30px rgba(110,168,255,.25);
+
+}
+
+.border-glow{
+
+    box-shadow:
+
+    0 0 25px rgba(126,249,255,.25);
+
+}
+
+.tilt{
+
+    transform-style:preserve-3d;
+
+    will-change:transform;
+
+    transition:
+    transform .18s ease-out,
+    box-shadow .35s ease;
+
+}
+
+.tilt:hover{
+
+    box-shadow:
+
+    0 24px 55px rgba(0,0,0,.35);
+
+}
+
+.hover-lift{
+
+    transition:
+
+    transform .35s ease,
+    box-shadow .35s ease;
+
+}
+
+.hover-lift:hover{
+
+    transform:
+    translateY(-10px);
+
+    box-shadow:
+
+    0 18px 45px rgba(0,0,0,.35);
+
+}
+
+@keyframes staggerFade{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+@keyframes floating{
+
+    0%,100%{
+
+        transform:
+        translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+        translateY(-15px);
+
+    }
+
+}
+
+@keyframes glowPulse{
+
+    0%,100%{
+
+        filter:
+
+        drop-shadow(0 0 0 rgba(110,168,255,0));
+
+    }
+
+    50%{
+
+        filter:
+
+        drop-shadow(0 0 16px rgba(110,168,255,.75));
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}

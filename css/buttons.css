@@ -1,0 +1,212 @@
+.primary-btn,
+.secondary-btn{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    min-width:170px;
+
+    height:58px;
+
+    padding:0 34px;
+
+    border-radius:999px;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    letter-spacing:.3px;
+
+    overflow:hidden;
+
+    transition:var(--transition);
+
+    isolation:isolate;
+
+    user-select:none;
+
+}
+
+.primary-btn{
+
+    color:#fff;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    var(--primary),
+    var(--accent));
+
+    box-shadow:
+
+    0 12px 35px rgba(110,168,255,.35);
+
+}
+
+.primary-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+    120deg,
+    rgba(255,255,255,.35),
+    transparent 30%,
+    transparent 70%,
+    rgba(255,255,255,.2));
+
+    transform:translateX(-100%);
+
+    transition:.7s;
+
+    z-index:-1;
+
+}
+
+.primary-btn:hover{
+
+    transform:
+
+    translateY(-6px)
+    scale(1.04);
+
+    box-shadow:
+
+    0 22px 45px rgba(110,168,255,.5);
+
+}
+
+.primary-btn:hover::before{
+
+    transform:translateX(100%);
+
+}
+
+.primary-btn:active{
+
+    transform:
+
+    translateY(-2px)
+    scale(.98);
+
+}
+
+.secondary-btn{
+
+    color:white;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+}
+
+.secondary-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    rgba(126,249,255,.12),
+    rgba(157,125,255,.08));
+
+    opacity:0;
+
+    transition:.35s;
+
+    z-index:-1;
+
+}
+
+.secondary-btn:hover{
+
+    transform:
+
+    translateY(-6px);
+
+    border-color:
+
+    rgba(126,249,255,.4);
+
+    box-shadow:
+
+    0 18px 40px rgba(0,0,0,.3);
+
+}
+
+.secondary-btn:hover::before{
+
+    opacity:1;
+
+}
+
+.primary-btn::after,
+.secondary-btn::after{
+
+    content:"→";
+
+    font-size:1rem;
+
+    transition:.35s;
+
+}
+
+.primary-btn:hover::after,
+.secondary-btn:hover::after{
+
+    transform:translateX(6px);
+
+}
+
+.primary-btn span,
+.secondary-btn span{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible{
+
+    outline:2px solid var(--secondary);
+
+    outline-offset:4px;
+
+}
+
+@media(max-width:768px){
+
+    .primary-btn,
+    .secondary-btn{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+}
